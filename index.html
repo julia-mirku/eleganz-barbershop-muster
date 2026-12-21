@@ -1815,6 +1815,29 @@ html[data-v="3"] .cuts .ph:nth-child(5){order:1}html[data-v="3"] .cuts .ph:nth-c
   io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();setTimeout(function(){if(ich===lauf)stoss()},250)}},{rootMargin:'0px 0px -26% 0px'});io.observe(M)};
  if(document.documentElement.getAttribute('data-v')==='3')window.stossNeu(true)})();
 </script>
+<style id="leder">
+html[data-v="3"]:root body .tuchbahn{display:none!important}
+html[data-v="3"]:root body .cuts::after,html[data-v="3"]:root body .warten::after,html[data-v="3"]:root body .voices::after,html[data-v="3"]:root body .visit::after,html[data-v="3"]:root body footer.foot::after,html[data-v="3"]:root body .voices::before,html[data-v="3"]:root body .hero-bg::after{display:none!important}
+html[data-v="3"]:root body{background:#1c2623 url(img/leder_glatt_gruen.webp) 50% 0/640px 640px!important}
+html[data-v="3"]:root body .hero-bg,html[data-v="3"]:root body .warten,html[data-v="3"]:root body .voices{background:none!important}
+html[data-v="3"]:root body .cuts,html[data-v="3"]:root body .visit{background:radial-gradient(90% 70% at 50% 45%,rgba(20,4,9,.05),rgba(20,4,9,.42) 100%),url(img/leder_bordeaux.webp) 50% 0/660px 640px #3a0c1a!important}
+html[data-v="3"]:root body .cuts,html[data-v="3"]:root body .visit{position:relative;border-top:14px solid transparent!important;border-bottom:14px solid transparent!important;border-image:linear-gradient(#0b0f0d 0,#3d4b45 3px,#8b9a93 6px,#4a5952 9px,#141b18 14px) 14 0/14px 0 stretch!important;box-shadow:0 18px 26px -14px rgba(0,0,0,.65),0 -18px 26px -14px rgba(0,0,0,.65)}
+html[data-v="3"]:root body .cuts h2,html[data-v="3"]:root body .visit h2{text-shadow:0 2px 3px rgba(18,3,8,.9),0 0 26px rgba(18,3,8,.85)}
+html[data-v="3"]:root body .cuts{padding:46px 0 52px!important}
+html[data-v="3"]:root body .warten{padding-top:46px!important}
+html[data-v="3"]:root body .cuts .img{box-shadow:0 22px 30px -12px rgba(8,1,4,.85),0 4px 8px rgba(8,1,4,.6)}
+html[data-v="3"]:root body .voices{padding-bottom:44px!important}
+html[data-v="3"]:root body .visit .wk-side{position:relative;box-sizing:border-box;padding:26px;border-radius:18px;background:url(img/leder_glatt_bordeaux.webp) 0 0/450px 450px #5c182a;box-shadow:0 0 0 1px #14040a,0 0 0 3px #a5485f,0 0 0 6px #4d1020,0 0 0 7px #14040a,0 22px 34px rgba(8,1,4,.65)}
+html[data-v="3"]:root body .visit .wk-side::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(238,205,212,.5);border-radius:12px;pointer-events:none}
+html[data-v="3"]:root body .visit .wk-side h2{text-shadow:none}
+@media(min-width:900px){
+html[data-v="3"]:root body .visit .wk-side h2{font-size:clamp(23px,2.05vw,30px)}
+}
+@media(max-width:599px){
+html[data-v="3"]:root body{background-size:460px 460px!important}
+html[data-v="3"]:root body .cuts,html[data-v="3"]:root body .visit{background-size:auto,413px 400px!important}
+}
+</style>
 <script id="bild-nachladen-js">
 /* Bild-Nachladen 20.12.2026, v3 (v2 + Kurzschreibweise mit var(), genau ein Versuch je Fehler): Foto oder Hintergrund, das beim ersten Mal nicht kam (z. B. GitHub 503),
    wird bis zu 3 Mal neu geholt (nach 1,5 / 4 / 10 s, Adresse mit ?r=N) und noch einmal, wenn das Netz zurueckkommt.
