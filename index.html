@@ -2,6 +2,7 @@
 <html lang="de-CH" data-theme="dark" translate="no">
 <head>
 <meta charset="utf-8">
+<script id="drei-zuerst">if(!/[?&]v=[12](?:&|$)/.test(location.search))location.replace("drei/")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="google" content="notranslate">
@@ -1598,7 +1599,7 @@ html[data-v="2"] .spielt .w-liste li.ps{background:rgba(201,210,205,.18);border-
 @media(prefers-reduced-motion:reduce){.h1logo .blick.an{display:none}}
 @media(min-width:900px){.preisblock .b-kopf{grid-column:1;grid-row:1}.preisblock .tisch{grid-column:1;grid-row:2;min-width:0}}
 </style>
-<div class="v12" role="group" aria-label="Variante"><span class="v12-w" aria-hidden="true">Variante</span><button type="button" data-v="1" aria-pressed="true" aria-label="Variante 1">1</button><button type="button" data-v="3" aria-pressed="false" aria-label="Variante 2">2</button></div>
+<div class="v12" role="group" aria-label="Variante"><span class="v12-w" aria-hidden="true">Variante</span><button type="button" data-v="1" aria-pressed="true" aria-label="Variante 1">1</button><button type="button" data-v="3" aria-pressed="false" aria-label="Variante 2">2</button><button type="button" data-v="drei" aria-pressed="false" aria-label="Variante 3">3</button></div>
 <script id="variante-2-js">
 (function(){
 var d=document.documentElement,S=document.querySelector('.v12'),B=S.querySelectorAll('button'),P=document.getElementById('preise'),W=document.querySelector('.hero .wrap'),X=document.querySelector('.preisblock .wrap'),N=document.querySelector('.top .nav')||document.querySelector('.nav');
@@ -1608,7 +1609,7 @@ function zeig(v){d.setAttribute('data-v',v);[].forEach.call(B,function(b){b.setA
   if(v==='2')X.appendChild(P);else W.appendChild(P);
   if(nav[0]&&nav[1]){if(v==='2')nav[1].after(nav[0]);else nav[0].after(nav[1])}
   aus();if(window.zettelNeu)window.zettelNeu();if(window.tuchNeu)window.tuchNeu();if(window.stossNeu)window.stossNeu(v==='3')}
-S.addEventListener('click',function(e){var k=e.target.closest('button');if(!k||k.dataset.v===d.getAttribute('data-v'))return;
+S.addEventListener('click',function(e){var k=e.target.closest('button');if(!k||k.dataset.v===d.getAttribute('data-v'))return;if(k.dataset.v==='drei'){location.href='drei/';return}
   /* der Block, den man gerade ansieht, bleibt stehen */
   var a=null,y=0;if(scrollY>40)[].some.call(document.querySelectorAll('.hero,.cuts,.warten,.t3,.voices,.gx-team,.visit'),function(s){var r=s.getBoundingClientRect();if(r.height&&r.bottom>innerHeight*.5){a=s;y=r.top;return true}});
   var t=P.getBoundingClientRect(),h=innerHeight/2;if(scrollY>40&&t.top<h&&t.bottom>h&&(d.getAttribute('data-v')==='2'||t.width>innerWidth*.6)){a=P;y=t.top}
@@ -1635,7 +1636,7 @@ sch.addEventListener('click',function(){if(performance.now()-seit>450)schiess()}
 G.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){clearTimeout(zeit);zeit=setTimeout(aus,500)}});q('.w-bild').addEventListener('pointerenter',function(){clearTimeout(zeit)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')aus()});
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(!es[0].isIntersecting)aus()}).observe(q('.w-bild'));
-var m=/[?&]v=([123])(?:&|$)/.exec(location.search);if(m&&m[1]!=='1')zeig('3');
+var m=/[?&]v=([123])(?:&|$)/.exec(location.search);if(m&&m[1]==='2')zeig('3');
 })();
 (function(){var k=document.querySelector('.h1logo .blick'),l=document.querySelector('.h1logo img');if(!k)return;
 function los(){var r=l.getBoundingClientRect();if(document.hidden||r.bottom<60||r.top>innerHeight)return;k.classList.add('an');setTimeout(function(){k.classList.remove('an')},2250)}
