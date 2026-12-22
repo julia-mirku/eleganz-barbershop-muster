@@ -715,5 +715,12 @@ D.querySelectorAll("[data-d]").forEach(function(b){b.addEventListener("click",fu
 D.querySelectorAll("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d)d.close()})});
 })();
 </script>
+<style id="maus-zone-22-12">
+/* Beim Zeigen bewegt sich das Element, die Zone fuer die Maus bleibt liegen */
+@media(hover:hover){
+.knopf:hover::after{content:"";position:absolute;inset:0 0 -4px 0;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+.reihe button:hover::after{content:"";position:absolute;inset:0 0 0 -7px;z-index:-1;margin:0;padding:0;border:0;background:none;box-shadow:none;opacity:1;transform:none;pointer-events:auto}
+}
+</style>
 </body>
 </html>
