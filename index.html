@@ -660,10 +660,12 @@ var held=(function(){
  function los_(e){var f=finger;if(maus(e)||!f||f.id!==e.pointerId)return;finger=null;if(!f.zieht||!kann())return;stell(weich(hart(drz)+(e.type==="pointerup"&&e.timeStamp-f.t<70?klemm(f.v,-3,3)*.09:0)));plane()}
  griff.addEventListener("pointerup",los_);griff.addEventListener("pointercancel",los_);
  griff.addEventListener("pointerleave",function(e){if(!maus(e))return;hier=false;if(kann()){stell(0);plane()}});
- var vorher_=null,zittert=null;
+ var vorher_=null,zittert=null,mausM=false,ZIT=[{transform:"none"},{transform:"translateY(-5px) rotate(-5deg)"},{transform:"translateY(-3px) rotate(3deg)"},{transform:"translateY(-4px) rotate(-3deg)"},{transform:"translateY(-1px) rotate(1.5deg)"},{transform:"none"}];
+ function aufM(p,r){return zust==="fertig"&&!ruhe&&p.clientX>r.left&&p.clientX<r.right&&p.clientY>r.top&&p.clientY<r.bottom}
+ $("held").addEventListener("pointermove",function(e){if(!maus(e))return;var j=aufM(e,ma.getBoundingClientRect()),b=ma.querySelector("img");if(j&&!mausM&&b.animate)b.animate(ZIT,{duration:620,easing:"ease-in-out"});mausM=j});
  tippen.push({auf:".held",an:function(p,el,z){
    var r=ma.getBoundingClientRect(),b=ma.querySelector("img");
-   if(zust==="fertig"&&!ruhe&&p.clientX>r.left&&p.clientX<r.right&&p.clientY>r.top&&p.clientY<r.bottom){if(b.animate)zittert=b.animate([{transform:"none"},{transform:"translateY(-5px) rotate(-5deg)"},{transform:"translateY(-3px) rotate(3deg)"},{transform:"translateY(-4px) rotate(-3deg)"},{transform:"translateY(-1px) rotate(1.5deg)"},{transform:"none"}],{duration:620,easing:"ease-in-out"});return}
+   if(aufM(p,r)){if(b.animate)zittert=b.animate(ZIT,{duration:620,easing:"ease-in-out"});return}
    if(z!==griff)return false;wagen.classList.add("tipp");if(!kann())return;
    vorher_=drz;var x=p.clientX-griff.getBoundingClientRect().left-griff.offsetWidth/2,y=.4+.6*Math.tanh(x/R);if(Math.abs(y-dr)<.45)y=dr<.4?dr+.5:dr-.5;stell(y)},
   aus:function(weg){wagen.classList.remove("tipp");if(zittert){if(weg)zittert.cancel();zittert=null}if(vorher_!==null){var v=vorher_;vorher_=null;if(kann()){stell(v);plane()}}}});
@@ -863,6 +865,37 @@ if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.2||(t.scrollLeft-g.s)*d<8)return
 const P=punkte(t),i=rund(P,g.a),z=P[i+d];if(z===undefined)return;const n=++lauf,t0=performance.now();let v=t.scrollLeft,still=0;
 const weiter=()=>(rund(P,t.scrollLeft)-i)*d>0,hin=()=>{ziel={t,p:z,z:performance.now()};t.scrollTo({left:z,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 const sieh=()=>{if(n!==lauf)return;const x=t.scrollLeft,h=(x-v)*d;v=x;if(h<-1){if(!weiter())hin();return}still=h>1?0:still+1;if(still>7){if(!weiter())hin();return}if(performance.now()-t0<2500)requestAnimationFrame(sieh)};requestAnimationFrame(sieh)},o)})();</script>
+<style id="maus-23-12">
+/* Zeigen am Computer: auch Wochentage, grosse Fotos, Logo oben und die weisse Kugel antworten. Leise, in den Farben der Seite */
+.woche th,.woche td,#feiertag{position:relative;z-index:0;transition:color .25s}
+.woche th::before,.woche td::before,#feiertag::before{content:"";position:absolute;z-index:-1;inset:0 0 0 -9px;border-radius:7px 0 0 7px;background:#f1e8d8;opacity:0;transition:opacity .28s}
+.woche td::before{inset:0 -9px 0 0;border-radius:0 7px 7px 0}
+#feiertag{width:fit-content}
+#feiertag::before{inset:0 -9px;border-radius:7px}
+.brueder blockquote{position:relative;z-index:0;transition:color .25s}
+.brueder blockquote::before{content:"";position:absolute;z-index:-1;inset:-5px -9px;border-radius:7px;background:#f1e8d8;opacity:0;transition:opacity .28s}
+.gross,.fenster{transition:transform .5s var(--fall)}
+.schild .logo img,.schild .logo .blick{transition:transform .45s var(--fall)}
+.queueball canvas{transition:scale .25s var(--fall)}
+@media(hover:hover){
+/* heute bleibt fett und rot, die anderen Tage werden nur halb so rot */
+.woche tr:hover th::before,.woche tr:hover td::before,#feiertag:hover::before{opacity:.5}
+.brueder blockquote:hover::before{opacity:.5}
+.brueder blockquote:hover{color:#511e28}
+/* neben der Schrift einer Zeile: derselbe Rahmen wie auf ihr, nur blass. Gewaehlte Zeilen behalten ihren vollen */
+:where(.reihe) li:hover:where(:not(:has(.spielen:hover)))>button:where(:not(.spielen)){background:#f1e8d84d;box-shadow:inset 0 0 0 2px #7d1a2d5c}
+.woche tr:not(.heute):hover th,.woche tr:not(.heute):hover td,#feiertag:hover{color:#511e28}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.gross:hover{transform:scale(1.024)}.fenster:hover{transform:scale(1.018)}
+.schild:hover .logo img,.schild:hover .logo .blick{transform:rotate(-2.5deg) scale(1.03)}
+.schild:hover .blick b{animation:blick 1.7s cubic-bezier(.4,.1,.5,1)}
+.queueball:hover canvas{scale:1.16}
+.loch.auf:hover{transform:scale(1.02)}.loch.auf:hover span{transform:scale(1.02);transition:transform .3s var(--fall)}
+}
+/* unter dem Finger deutlicher als unter der Maus */
+html .brueder blockquote.tipp::before,html .woche tr.tipp th::before,html .woche tr.tipp td::before,html #feiertag.tipp::before{opacity:.92;transition-duration:.14s}
+</style>
 <style id="tippen-23-12">
 /* Beruehren am Handy und Tablet: dieselben Bewegungen wie mit der Maus, unter dem Finger etwas kraeftiger. Die Klasse setzt das Skript am Ende der Seite */
 @media(prefers-reduced-motion:no-preference){
